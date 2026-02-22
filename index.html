@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET FIT GYM | LAHORE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gym-red: #e63946;
+            --pure-black: #000000;
+            --dark-grey: #121212;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--pure-black); color: var(--white); overflow-x: hidden; }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 8%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.95); border-bottom: 2px solid var(--gym-red);
+        }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 24px; color: #fff; text-decoration: none; text-transform: uppercase; }
+        .logo span { color: var(--gym-red); }
+        .join-btn { background: var(--gym-red); color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: 14px; transition: 0.3s; }
+
+        /* Hero Section (Screenshot Style) */
+        .hero {
+            height: 100vh; width: 100%; display: flex; align-items: center; padding: 0 8%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.8) 40%, transparent), 
+                        url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2070');
+            background-size: cover; background-position: center;
+        }
+        .hero-content { max-width: 800px; }
+        .hero-tag { color: var(--gym-red); font-weight: 900; letter-spacing: 4px; font-size: 14px; margin-bottom: 15px; display: block; }
+        .hero-content h1 { font-family: 'Oswald', sans-serif; font-size: clamp(40px, 8vw, 85px); line-height: 1; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; }
+        .hero-desc { font-size: 18px; color: #eee; margin-bottom: 30px; border-left: 5px solid var(--gym-red); padding-left: 20px; line-height: 1.6; }
+
+        /* Services Section */
+        .section-padding { padding: 80px 8%; }
+        .title-red { font-family: 'Oswald', sans-serif; font-size: 35px; text-transform: uppercase; margin-bottom: 40px; }
+        .title-red span { color: var(--gym-red); }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .f-card { background: var(--dark-grey); padding: 40px 25px; border-radius: 10px; border: 1px solid #222; transition: 0.4s; text-align: center; }
+        .f-card:hover { border-color: var(--gym-red); transform: translateY(-10px); }
+        .f-card i { font-size: 45px; color: var(--gym-red); margin-bottom: 20px; display: block; }
+        .f-card h3 { font-family: 'Oswald', sans-serif; font-size: 22px; margin-bottom: 15px; text-transform: uppercase; }
+        .f-card p { color: #bbb; line-height: 1.5; font-size: 15px; }
+
+        /* Info Section */
+        .info-container { background: var(--dark-grey); padding: 40px; border-radius: 12px; margin-bottom: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .info-box h4 { color: var(--gym-red); text-transform: uppercase; margin-bottom: 10px; font-size: 18px; }
+        .info-box p { font-size: 16px; color: #ddd; font-weight: 700; }
+
+        /* Shake WhatsApp */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; 
+            width: 65px; height: 65px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; color: white; 
+            font-size: 32px; z-index: 1001; text-decoration: none; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            animation: shake 2.5s infinite ease-in-out;
+        }
+
+        @keyframes shake {
+            0% { transform: scale(1); }
+            10%, 20% { transform: rotate(-10deg) scale(1.1); }
+            30%, 50%, 70% { transform: rotate(10deg) scale(1.1); }
+            40%, 60% { transform: rotate(-10deg) scale(1.1); }
+            80% { transform: rotate(0deg) scale(1); }
+        }
+
+        /* FIXED MAP BOX */
+        .map-box { width: 100%; height: 450px; border-radius: 15px; overflow: hidden; border: 3px solid var(--gym-red); box-shadow: 0 0 20px rgba(230, 57, 70, 0.3); }
+
+        footer { text-align: center; padding: 40px; background: #000; border-top: 1px solid #222; color: #666; font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">GET FIT<span> GYM</span></a>
+        <a href="https://wa.me/923244527674" class="join-btn">Contact Now</a>
+    </nav>
+
+    <a href="https://wa.me/923244527674" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-right" data-aos-duration="1200">
+            <span class="hero-tag">MANZOOR PARK, LAHORE</span>
+            <h1>UNLEASH YOUR<br><span style="color: var(--gym-red);">ULTIMATE POTENTIAL.</span></h1>
+            <p class="hero-desc">Your ultimate fitness journey starts here at Get Fit Gym, Manzoor Park. Premium equipment, expert guidance, and a community of winners.</p>
+            <a href="#about" class="join-btn" style="padding: 15px 40px;">Get Started</a>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="title-red" data-aos="fade-up">GYM <span>FACILITIES</span></h2>
+        <div class="feature-grid">
+            <div class="f-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Heavy Weight</h3>
+                <p>Professional grade iron plates and dumbbells for hardcore muscle building and strength training.</p>
+            </div>
+            <div class="f-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Cardio Zone</h3>
+                <p>High-end treadmills and cycling machines designed to burn fat and increase stamina levels.</p>
+            </div>
+            <div class="f-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-user-shield"></i>
+                <h3>Expert Trainers</h3>
+                <p>Certified coaches helping you with personalized workouts and proper exercise form.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: #080808;" id="about">
+        <div class="info-container" data-aos="fade-up">
+            <div class="info-box">
+                <h4>Location</h4>
+                <p>Manzoor Park, Lahore<br>G7VM+C7C</p>
+            </div>
+            <div class="info-box">
+                <h4>Timings</h4>
+                <p>Mon - Sat: 6:30 AM - 12:00 PM<br><span style="color:var(--gym-red)">Sunday: CLOSED</span></p>
+            </div>
+            <div class="info-box">
+                <h4>Direct Call</h4>
+                <p>0324 4527674<br>Rating: 4.6 ★</p>
+            </div>
+        </div>
+
+        <div class="map-box" data-aos="zoom-in" data-aos-duration="1000">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.3719114389024!2d74.3411082!3d31.5139444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391905d51f2b84f3%3A0x195b8bab9aeaf7cf!2sGet%20Fit%20Gym!5e0!3m2!1sen!2s!4v1740235201000!5m2!1sen!2s" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 GET FIT GYM LAHORE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
